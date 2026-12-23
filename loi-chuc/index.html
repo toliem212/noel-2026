@@ -719,7 +719,7 @@ $('openingAction').addEventListener('click',()=>{$('startEnvelope').click()});
 const touchEffects=document.createElement('div');touchEffects.className='touch-effects';touchEffects.setAttribute('aria-hidden','true');stage.append(touchEffects);
 document.body.dataset.scene=state;
 if(!reduced)stage.classList.add('motion-full');
-let gesture=null,lastAdvance=-Infinity,dragBlockUntil=0;
+let gesture=null,lastAdvance=-Infinity,dragBlockUntil=0,pendingTap=0;function cancelPendingTap(){if(pendingTap){clearTimeout(pendingTap);pendingTap=0}}
 const gestureLimit=12;
 const targetNode=e=>e.target instanceof Element?e.target:null;
 function feedback(x,y){
@@ -732,8 +732,8 @@ function feedback(x,y){
  if(!reduced){const count=mobile?9:14;for(let i=0;i<count;i++){const p=document.createElement('i'),a=i*6.283/count+Math.random()*.36,len=28+Math.random()*51;p.className='touch-spark';p.style.setProperty('--dx',Math.cos(a)*len+'px');p.style.setProperty('--dy',Math.sin(a)*len+'px');p.style.setProperty('--sz',(2+Math.random()*3)+'px');p.style.setProperty('--delay',(Math.random()*.09)+'s');burst.append(p)}}
  touchEffects.append(burst);setTimeout(()=>burst.remove(),1150);
 }
-function startGesture(e,id,type){gesture={id,type,x:e.clientX,y:e.clientY,start:performance.now(),scene:state,cycle,moved:false,cancelled:false}}
-function moveGesture(e){if(!gesture||gesture.ended)return;if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>gestureLimit){gesture.moved=true;dragBlockUntil=performance.now()+700}}
+function startGesture(e,id,type){cancelPendingTap();gesture={id,type,x:e.clientX,y:e.clientY,start:performance.now(),scene:state,cycle,moved:false,cancelled:false}}
+function moveGesture(e){if(!gesture||gesture.ended)return;if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>gestureLimit){gesture.moved=true;cancelPendingTap();dragBlockUntil=performance.now()+700}}
 function endGesture(e){if(!gesture)return;moveGesture(e);gesture.ended=performance.now();gesture.endX=e.clientX;gesture.endY=e.clientY;if(gesture.moved||gesture.cancelled)dragBlockUntil=performance.now()+700}
 document.addEventListener('pointerdown',e=>{if(!e.isPrimary){if(gesture)gesture.cancelled=true;return}if(e.button===0)startGesture(e,e.pointerId,e.pointerType)},{capture:true,passive:true});
 document.addEventListener('pointermove',e=>{if(gesture&&e.pointerId===gesture.id)moveGesture(e)},{capture:true,passive:true});
@@ -743,8 +743,8 @@ document.addEventListener('pointerup',e=>{if(gesture&&e.pointerId===gesture.id)e
 document.addEventListener('mousedown',e=>{if(e.button===0&&(!gesture||gesture.ended||performance.now()-gesture.start>1200))startGesture(e,'mouse','mouse')},{capture:true,passive:true});
 document.addEventListener('mousemove',e=>{if(gesture&&(gesture.type==='mouse'||gesture.id==='mouse')&&(e.buttons&1))moveGesture(e)},{capture:true,passive:true});
 document.addEventListener('mouseup',e=>{if(gesture&&(gesture.type==='mouse'||gesture.id==='mouse')&&!gesture.ended)endGesture(e)},{capture:true,passive:true});
-document.addEventListener('dragstart',()=>{if(gesture)gesture.cancelled=true;dragBlockUntil=performance.now()+1000},{capture:true,passive:true});
-document.addEventListener('dragend',()=>{dragBlockUntil=performance.now()+700},{capture:true,passive:true});
+document.addEventListener('dragstart',()=>{cancelPendingTap();if(gesture)gesture.cancelled=true;dragBlockUntil=performance.now()+1000},{capture:true,passive:true});
+document.addEventListener('dragend',()=>{cancelPendingTap();dragBlockUntil=performance.now()+700},{capture:true,passive:true});
 function visibleReady(el){return !!el&&!el.disabled&&!el.hidden&&el.getClientRects().length>0}
 function advanceFromAnywhere(e,t){
  const now=performance.now(),age=now-stateStart;
@@ -781,7 +781,10 @@ document.addEventListener('click',e=>{
   lastAdvance=now;return;
  }
  if(!g||!g.ended||now-g.ended>1200||now<dragBlockUntil)return; // background navigation requires a verified tap, never a synthetic drag click
- if(advanceFromAnywhere(e,t)){e.preventDefault();e.stopPropagation()}
+ // Only a settled background tap may advance; the feedback has already appeared.
+ const sceneAtTap=state,cycleAtTap=cycle;cancelPendingTap();
+ pendingTap=setTimeout(()=>{pendingTap=0;if(state===sceneAtTap&&cycle===cycleAtTap&&performance.now()>=dragBlockUntil)advanceFromAnywhere(e,t)},220);
+ e.preventDefault();e.stopPropagation();
 },{capture:true});
 
 })();
