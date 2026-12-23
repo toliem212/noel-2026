@@ -252,6 +252,28 @@ body{position:relative;background:radial-gradient(ellipse at center,#183128,#071
 @keyframes littleSpark{0%,100%{transform:rotate(-10deg) scale(.92);opacity:.8}50%{transform:rotate(15deg) scale(1.13);opacity:1}}
 @keyframes glassGlint{0%,100%{box-shadow:inset 0 0 24px #ffefc51a,0 0 17px #e1c47b12}50%{box-shadow:inset 6px 0 45px #ffefc52b,0 0 27px #e1c47b29}}
 
+
+/* Movement and universal tap/click feedback */
+#experience{touch-action:manipulation}
+#experience #world canvas{touch-action:none}
+#experience .letter-content,#experience .letter-layer{touch-action:pan-y;overscroll-behavior:contain}
+#experience .photo-stage{touch-action:pan-y}
+#experience button,#experience a{-webkit-tap-highlight-color:transparent}
+#experience .touch-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+#experience .touch-burst{position:absolute;width:0;height:0;pointer-events:none}
+#experience .touch-burst .touch-ring{position:absolute;left:0;top:0;width:24px;height:24px;border:1.5px solid #ffe2a1;border-radius:50%;box-shadow:0 0 14px #edc26680;animation:tapRing .85s cubic-bezier(.18,.75,.3,1) both}
+#experience .touch-burst .touch-spark{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);border-radius:50%;background:#fff5d4;box-shadow:0 0 6px #eebd61;animation:tapSpark .94s cubic-bezier(.13,.72,.32,1) both;animation-delay:var(--delay)}
+#experience .touch-burst .touch-spark:nth-child(3n){background:#e6b45e}
+@keyframes tapRing{0%{transform:translate(-50%,-50%) scale(.25);opacity:.95}100%{transform:translate(-50%,-50%) scale(3.9);opacity:0}}
+@keyframes tapSpark{0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}25%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.06);opacity:0}}
+#experience:not(.reduce-motion) .opening:after{animation:drift 16s linear infinite;opacity:.64}
+#experience:not(.reduce-motion) .aurora{animation-duration:11s}
+#experience:not(.reduce-motion) .opening-hint{animation:welcomeInk 1.4s .12s ease-out both, invitationGlow 4.4s 1.5s ease-in-out infinite}
+#experience:not(.reduce-motion) .cta:not(:disabled){animation:invitationGlow 4.4s ease-in-out infinite}
+@keyframes invitationGlow{0%,100%{box-shadow:0 3px 16px #e9c27a18}50%{box-shadow:0 3px 34px #e9c27a60}}
+#experience.reduce-motion .touch-burst .touch-ring{animation:tapRing .38s ease-out both}
+#experience.reduce-motion .touch-burst .touch-spark{display:none}
+
 </style><!-- Font licenses:
 Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
 
@@ -459,7 +481,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="letter-controls" id="letterControls" hidden><button class="cta" id="finish">Khép lại ✧</button></div>
 <section id="gallery" class="gallery" hidden aria-label="Bốn bức ảnh">
 <div class="photo-stage" id="photoStage"></div><div class="photo-progress" id="photoProgress" aria-label="Chọn ảnh"></div>
-</section><div id="opening" class="opening" aria-label="Phong thư Giáng sinh"><div class="opening-atmosphere" aria-hidden="true"><span class="ribbon"></span><span class="ribbon r2"></span><i style="--x:11%;--y:11%;--s:3px;--t:5s;--d:-0s"></i><i style="--x:48%;--y:64%;--s:1.5px;--t:6s;--d:-0.41s"></i><i style="--x:85%;--y:25%;--s:1.5px;--t:7s;--d:-0.82s"></i><i style="--x:26%;--y:78%;--s:1.5px;--t:8s;--d:-1.23s"></i><i style="--x:63%;--y:39%;--s:1.5px;--t:9s;--d:-1.64s"></i><i style="--x:4%;--y:92%;--s:3px;--t:5s;--d:-2.05s"></i><i style="--x:41%;--y:53%;--s:1.5px;--t:6s;--d:-2.46s"></i><i style="--x:78%;--y:14%;--s:1.5px;--t:7s;--d:-2.8699999999999997s"></i><i style="--x:19%;--y:67%;--s:1.5px;--t:8s;--d:-3.28s"></i><i style="--x:56%;--y:28%;--s:1.5px;--t:9s;--d:-3.69s"></i><i style="--x:93%;--y:81%;--s:3px;--t:5s;--d:-4.1s"></i><i style="--x:34%;--y:42%;--s:1.5px;--t:6s;--d:-4.51s"></i><i style="--x:71%;--y:95%;--s:1.5px;--t:7s;--d:-4.92s"></i><i style="--x:12%;--y:56%;--s:1.5px;--t:8s;--d:-5.33s"></i><i style="--x:49%;--y:17%;--s:1.5px;--t:9s;--d:-5.739999999999999s"></i><i style="--x:86%;--y:70%;--s:3px;--t:5s;--d:-6.1499999999999995s"></i><i style="--x:27%;--y:31%;--s:1.5px;--t:6s;--d:-6.56s"></i><i style="--x:64%;--y:84%;--s:1.5px;--t:7s;--d:-6.97s"></i><i style="--x:5%;--y:45%;--s:1.5px;--t:8s;--d:-7.38s"></i><i style="--x:42%;--y:6%;--s:1.5px;--t:9s;--d:-7.789999999999999s"></i><i style="--x:79%;--y:59%;--s:3px;--t:5s;--d:-8.2s"></i><i style="--x:20%;--y:20%;--s:1.5px;--t:6s;--d:-8.61s"></i><i style="--x:57%;--y:73%;--s:1.5px;--t:7s;--d:-9.02s"></i><i style="--x:94%;--y:34%;--s:1.5px;--t:8s;--d:-9.43s"></i><i style="--x:35%;--y:87%;--s:1.5px;--t:9s;--d:-9.84s"></i><i style="--x:72%;--y:48%;--s:3px;--t:5s;--d:-10.25s"></i></div><div class="opening-copy"><h1>Gửi Thanh Huyền,</h1><p>Một chút ấm áp cho mùa đông.</p></div><button class="envelope vintage" id="startEnvelope" disabled aria-label="Mở phong bì Giáng sinh"><span class="back"></span><span class="note">To Thanh Huyền</span><span class="front"></span><span class="lid"></span><span class="seal">❄</span></button><button type="button" class="opening-hint" id="openingAction" disabled>Chạm nhẹ để mở</button></div><div class="loading" id="loading">Đang thắp những ánh đèn…</div><div id="live" class="sr-only" aria-live="polite"></div>
+</section><div id="opening" class="opening" aria-label="Phong thư Giáng sinh"><div class="opening-atmosphere" aria-hidden="true"><span class="ribbon"></span><span class="ribbon r2"></span><i style="--x:11%;--y:11%;--s:3px;--t:5s;--d:-0s"></i><i style="--x:48%;--y:64%;--s:1.5px;--t:6s;--d:-0.41s"></i><i style="--x:85%;--y:25%;--s:1.5px;--t:7s;--d:-0.82s"></i><i style="--x:26%;--y:78%;--s:1.5px;--t:8s;--d:-1.23s"></i><i style="--x:63%;--y:39%;--s:1.5px;--t:9s;--d:-1.64s"></i><i style="--x:4%;--y:92%;--s:3px;--t:5s;--d:-2.05s"></i><i style="--x:41%;--y:53%;--s:1.5px;--t:6s;--d:-2.46s"></i><i style="--x:78%;--y:14%;--s:1.5px;--t:7s;--d:-2.8699999999999997s"></i><i style="--x:19%;--y:67%;--s:1.5px;--t:8s;--d:-3.28s"></i><i style="--x:56%;--y:28%;--s:1.5px;--t:9s;--d:-3.69s"></i><i style="--x:93%;--y:81%;--s:3px;--t:5s;--d:-4.1s"></i><i style="--x:34%;--y:42%;--s:1.5px;--t:6s;--d:-4.51s"></i><i style="--x:71%;--y:95%;--s:1.5px;--t:7s;--d:-4.92s"></i><i style="--x:12%;--y:56%;--s:1.5px;--t:8s;--d:-5.33s"></i><i style="--x:49%;--y:17%;--s:1.5px;--t:9s;--d:-5.739999999999999s"></i><i style="--x:86%;--y:70%;--s:3px;--t:5s;--d:-6.1499999999999995s"></i><i style="--x:27%;--y:31%;--s:1.5px;--t:6s;--d:-6.56s"></i><i style="--x:64%;--y:84%;--s:1.5px;--t:7s;--d:-6.97s"></i><i style="--x:5%;--y:45%;--s:1.5px;--t:8s;--d:-7.38s"></i><i style="--x:42%;--y:6%;--s:1.5px;--t:9s;--d:-7.789999999999999s"></i><i style="--x:79%;--y:59%;--s:3px;--t:5s;--d:-8.2s"></i><i style="--x:20%;--y:20%;--s:1.5px;--t:6s;--d:-8.61s"></i><i style="--x:57%;--y:73%;--s:1.5px;--t:7s;--d:-9.02s"></i><i style="--x:94%;--y:34%;--s:1.5px;--t:8s;--d:-9.43s"></i><i style="--x:35%;--y:87%;--s:1.5px;--t:9s;--d:-9.84s"></i><i style="--x:72%;--y:48%;--s:3px;--t:5s;--d:-10.25s"></i></div><div class="opening-copy"><h1>Gửi Thanh Huyền,</h1><p>Một chút ấm áp cho mùa đông.</p></div><button class="envelope vintage" id="startEnvelope" disabled aria-label="Mở phong bì Giáng sinh"><span class="back"></span><span class="note">To Thanh Huyền</span><span class="front"></span><span class="lid"></span><span class="seal">❄</span></button><button type="button" class="opening-hint" id="openingAction" disabled>Chạm bất kỳ đâu để mở</button></div><div class="loading" id="loading">Đang thắp những ánh đèn…</div><div id="live" class="sr-only" aria-live="polite"></div>
 </main>
 <script>(()=>{/*
 The MIT License
@@ -529,11 +551,11 @@ function focusPhoto(i,user=false){if(state!=='scatter')return;photoIndex=(i+4)%4
 let suppressClickUntil=0;
 photos.forEach((src,i)=>{let b=document.createElement('button');b.className='portrait';b.style.setProperty('--entry-delay',(i*.19)+'s');b.setAttribute('aria-label','Làm nổi bật ảnh '+(i+1));let im=document.createElement('img');im.src=src;im.alt='Ảnh '+(i+1);im.decoding='async';b.append(im);b.onclick=()=>{if(performance.now()>=suppressClickUntil)focusPhoto(i,true)};$('photoStage').append(b);photoNodes.push(b);let d=document.createElement('button');d.setAttribute('aria-label','Ảnh '+(i+1));d.onclick=()=>focusPhoto(i,true);$('photoProgress').append(d);dotNodes.push(d)});
 let swipeX=0;$('photoStage').addEventListener('touchstart',e=>swipeX=e.changedTouches[0].clientX,{passive:true});$('photoStage').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-swipeX;if(Math.abs(dx)>40*screenScale){suppressClickUntil=performance.now()+450;focusPhoto(photoIndex+(dx<0?1:-1),true)}},{passive:true});
-function begin(){if(state!=='idle')return;startMusic();$('startEnvelope').classList.add('open');$('startEnvelope').disabled=true;$('opening').classList.add('depart');$('reset').hidden=false;$('intro').classList.add('hide');setState('forming');cue('paper');action('',false);$('hint').textContent='';title('Một đêm Giáng sinh','Merry Christmas!');let c=++cycle;setTimeout(()=>{if(c===cycle)$('opening').hidden=true},reduced?1800:2500);setTimeout(()=>{if(c!==cycle||state!=='forming')return;setState('tree');cue('star');flash();action('Khám phá món quà');$('hint').textContent=pointerIsFine?'Kéo chuột để xoay cây thông':'Vuốt nhẹ để xoay cây thông';},reduced?3400:5200)}
+function begin(){if(state!=='idle')return;startMusic();$('startEnvelope').classList.add('open');$('startEnvelope').disabled=true;$('opening').classList.add('depart');$('reset').hidden=false;$('intro').classList.add('hide');setState('forming');cue('paper');action('',false);$('hint').textContent='';title('Một đêm Giáng sinh','Merry Christmas!');let c=++cycle;setTimeout(()=>{if(c===cycle)$('opening').hidden=true},reduced?1800:2500);setTimeout(()=>{if(c!==cycle||state!=='forming')return;setState('tree');cue('star');flash();action('Khám phá món quà');$('hint').textContent=pointerIsFine?'Kéo để xoay · Bấm bất kỳ đâu để tiếp tục':'Vuốt để xoay · Chạm bất kỳ đâu để tiếp tục';},reduced?3400:5200)}
 function scatter(){if(state!=='tree')return;setState('morph');hideTitle();action('',false);$('hint').textContent='';cue('spark');flash();let c=++cycle;setTimeout(()=>{if(c===cycle&&state==='morph')showPhotos()},reduced?2600:5600)}
-function showPhotos(){setState('scatter');world.classList.add('gallery-mode');title('','Một chút rực rỡ');$('gallery').hidden=false;$('gallery').classList.remove('leaving');photoIndex=0;photoAuto=true;layoutPhotos();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(state==='scatter')$('gallery').classList.add('ready')}));action('Một lời chúc nhỏ');$('hint').textContent=pointerIsFine?'Bấm vào ảnh hoặc dùng phím mũi tên':'Chạm hoặc vuốt nhẹ để chọn ảnh';clearInterval(photoTimer);let n=0;photoTimer=setInterval(()=>{if(reduced||state!=='scatter'||!photoAuto||n>=3){clearInterval(photoTimer);return}focusPhoto(++n);cue('soft')},7800);cue('photo')}
-function showEnvelope(){if(state!=='scatter')return;clearInterval(photoTimer);setState('envelope');$('gallery').classList.add('leaving');hideTitle();action('',false);$('hint').textContent='';let c=++cycle;setTimeout(()=>{if(c!==cycle||state!=='envelope')return;$('gallery').hidden=true;$('gallery').classList.remove('ready','leaving');world.classList.remove('gallery-mode');world.classList.add('letter-mode');title('Gửi Thanh Huyền','Một lời chúc nhỏ');$('hint').textContent=pointerIsFine?'Bấm nhẹ để mở phong thư':'Chạm nhẹ để mở phong thư';$('envLayer').hidden=false;$('envelope').classList.remove('open');$('envelope').disabled=false;cue('soft')},reduced?1100:1850)}
-function openLetter(){if(state!=='envelope')return;$('envelope').classList.add('open');$('envelope').disabled=true;$('hint').textContent='';cue('paper');let c=++cycle;clearTimeout(letterTimer);letterTimer=setTimeout(()=>{if(c!==cycle)return;setState('letter');$('envLayer').hidden=true;hideTitle();$('actions').hidden=true;$('letterLayer').classList.remove('leaving');$('letterLayer').hidden=false;document.querySelector('.letter-content').scrollTop=0;$('letterControls').hidden=false;cue('letter');},reduced?1800:2650)}
+function showPhotos(){setState('scatter');world.classList.add('gallery-mode');title('','Một chút rực rỡ');$('gallery').hidden=false;$('gallery').classList.remove('leaving');photoIndex=0;photoAuto=true;layoutPhotos();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(state==='scatter')$('gallery').classList.add('ready')}));action('Một lời chúc nhỏ');$('hint').textContent=pointerIsFine?'Bấm ảnh để xem · Bấm nền để tiếp tục':'Chạm ảnh để xem · Chạm nền để tiếp tục';clearInterval(photoTimer);let n=0;photoTimer=setInterval(()=>{if(reduced||state!=='scatter'||!photoAuto||n>=3){clearInterval(photoTimer);return}focusPhoto(++n);cue('soft')},7800);cue('photo')}
+function showEnvelope(){if(state!=='scatter')return;clearInterval(photoTimer);setState('envelope');$('gallery').classList.add('leaving');hideTitle();action('',false);$('hint').textContent='';let c=++cycle;setTimeout(()=>{if(c!==cycle||state!=='envelope')return;$('gallery').hidden=true;$('gallery').classList.remove('ready','leaving');world.classList.remove('gallery-mode');world.classList.add('letter-mode');title('Gửi Thanh Huyền','Một lời chúc nhỏ');$('hint').textContent=pointerIsFine?'Bấm bất kỳ đâu để mở phong thư':'Chạm bất kỳ đâu để mở phong thư';$('envLayer').hidden=false;$('envelope').classList.remove('open');$('envelope').disabled=false;cue('soft')},reduced?1100:1850)}
+function openLetter(){if(state!=='envelope'||$('envelope').disabled||$('envLayer').hidden)return;$('envelope').classList.add('open');$('envelope').disabled=true;$('hint').textContent='';cue('paper');let c=++cycle;clearTimeout(letterTimer);letterTimer=setTimeout(()=>{if(c!==cycle)return;setState('letter');$('envLayer').hidden=true;hideTitle();$('actions').hidden=true;$('letterLayer').classList.remove('leaving');$('letterLayer').hidden=false;document.querySelector('.letter-content').scrollTop=0;$('letterControls').hidden=false;cue('letter');},reduced?1800:2650)}
 function finale(){if(state!=='letter')return;setState('final');$('letterLayer').classList.add('leaving');$('letterControls').hidden=true;let c=++cycle;setTimeout(()=>{if(c!==cycle||state!=='final')return;$('letterLayer').hidden=true;$('letterLayer').classList.remove('leaving');world.classList.remove('letter-mode');$('globe').hidden=false;$('final').hidden=false;requestAnimationFrame(()=>{if(state==='final'&&c===cycle)$('final').classList.add('visible')});$('actions').hidden=false;action('Xem lại');$('hint').textContent='Giáng sinh vui vẻ em nhé!';cue('final')},reduced?1100:1800)}
 function reset(){if(typeof resetSound==="function")resetSound();++cycle;clearTimeout(letterTimer);clearInterval(photoTimer);setState('idle');targetRotation=rotation=0;world.classList.remove('gallery-mode','letter-mode');hideTitle();$('intro').classList.add('hide');$('globe').hidden=true;$('gallery').hidden=true;$('gallery').classList.remove('ready','leaving');$('letterLayer').classList.remove('leaving');$('final').hidden=true;$('final').classList.remove('visible');$('envLayer').hidden=true;$('letterLayer').hidden=true;$('letterControls').hidden=true;$('actions').hidden=true;$('reset').hidden=true;$('opening').hidden=false;$('opening').classList.remove('depart');$('startEnvelope').classList.remove('open');$('startEnvelope').disabled=false;action('Thắp sáng cây thông');$('hint').textContent='Chạm để bắt đầu'}
 $('intro').classList.add('hide');$('actions').hidden=true;
@@ -567,12 +589,12 @@ const star=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.075,bevelEnabled:true,
 const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=128;let cx=glowCanvas.getContext('2d'),g=cx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,239,179,.85)');g.addColorStop(.16,'rgba(255,217,123,.46)');g.addColorStop(.5,'rgba(229,156,64,.07)');g.addColorStop(1,'rgba(255,217,123,0)');cx.fillStyle=g;cx.fillRect(0,0,128,128);const glowTex=new T.CanvasTexture(glowCanvas);
 const starGlow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffd99c,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.8}));starGlow.position.copy(star.position);starGlow.scale.set(2,2,1);group.add(starGlow);
 const snowNum=mobile?210:500,sp=new Float32Array(snowNum*3),vel=[];
-for(let i=0;i<snowNum;i++){sp.set([rnd(-8,8),rnd(-5,5),rnd(-5,6)],i*3);vel.push(rnd(.008,.031))}
+for(let i=0;i<snowNum;i++){sp.set([rnd(-8,8),rnd(-5,5),rnd(-5,6)],i*3);vel.push(rnd(.010,.036))}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));const sm=new T.PointsMaterial({color:0xfff1d6,size:.035,opacity:.56,transparent:true,depthWrite:false,map:glowTex,blending:T.AdditiveBlending});scene.add(new T.Points(sg,sm));
 const ray=new T.Raycaster(),mouse=new T.Vector2();let drag=false,last=0,moved=0;
 renderer.domElement.addEventListener('pointerdown',e=>{drag=true;last=e.clientX;moved=0;renderer.domElement.setPointerCapture(e.pointerId)});
 renderer.domElement.addEventListener('pointermove',e=>{if(drag){let dx=e.clientX-last;last=e.clientX;moved+=Math.abs(dx);if(state==='tree'||state==='idle'||state==='forming'||state==='final')targetRotation+=dx*.006/screenScale}});
-function release(e){if(!drag)return;drag=false;if(moved<12&&state==='tree'){const bounds=renderer.domElement.getBoundingClientRect();mouse.x=(e.clientX-bounds.left)/bounds.width*2-1;mouse.y=-((e.clientY-bounds.top)/bounds.height)*2+1;ray.setFromCamera(mouse,camera);if(ray.intersectObject(star).length)scatter()}}
+function release(e){if(!drag)return;drag=false;}
 renderer.domElement.addEventListener('pointerup',release);renderer.domElement.addEventListener('pointercancel',()=>drag=false);
 let w=viewW,h=viewH,aspect=w/h,sceneX=0,sceneY=0,frameAlpha=0,prevTime=performance.now(),start=prevTime,camZ=15,autoAngle=0,spin=.075;
 function resize(){w=world.clientWidth;h=world.clientHeight;aspect=w/h;renderer.setSize(w,h,false);camera.aspect=aspect;camera.updateProjectionMatrix();shader.uniforms.dpr.value=renderer.getPixelRatio();}
@@ -591,8 +613,8 @@ if(state==='envelope'||state==='letter'){scatterFactor=1;brightness=.23}
 if(state==='final'){scatterFactor=1-ease(phase/(reduced?1.7:4.3));brightness=1.6}
 const currentTreeOpacity=(1-scatterFactor)*(1-cloudFactor);balls.visible=currentTreeOpacity>.1;ballMats.forEach(m=>m.opacity=clamp(currentTreeOpacity,0,1));
 star.visible=currentTreeOpacity>.08;star.material.opacity=clamp(currentTreeOpacity*1.4,0,1);starGlow.material.opacity=clamp(currentTreeOpacity*(.65+.18*Math.sin(t*2)),0,1);
-rotation=mix(rotation,targetRotation,1-Math.exp(-.048*dt));spin=mix(spin,state==='morph'?.038:.19,1-Math.exp(-.025*dt));autoAngle+=reduced?0:spin*dt/60;group.rotation.y=autoAngle+rotation;star.rotation.y=-group.rotation.y*.65;group.position.set(sceneX,sceneY,0);
-let wind=(!reduced&&scatterFactor>0)?t*.105:0,wc=Math.cos(wind),ws=Math.sin(wind),mf=!reduced&&state==='morph'?ease((phase-1.0)/2.0)*(1-ease((phase-3.7)/1.5)):0;const follow=1-Math.exp(-.085*dt);
+rotation=mix(rotation,targetRotation,1-Math.exp(-.048*dt));spin=mix(spin,state==='morph'?.065:.29,1-Math.exp(-.025*dt));autoAngle+=reduced?0:spin*dt/60;group.rotation.y=autoAngle+rotation;star.rotation.y=-group.rotation.y*.65;group.position.set(sceneX,sceneY,0);
+let wind=(!reduced&&scatterFactor>0)?t*.14:0,wc=Math.cos(wind),ws=Math.sin(wind),mf=!reduced&&state==='morph'?ease((phase-1.0)/2.0)*(1-ease((phase-3.7)/1.5)):0;const follow=1-Math.exp(-.085*dt);
 for(let i=0;i<len;i++){let k=i*3;let desiredX=mix(tree[k],cloud[k],cloudFactor),desiredY=mix(tree[k+1],cloud[k+1],cloudFactor),desiredZ=mix(tree[k+2],cloud[k+2],cloudFactor);
 let gx=galaxy[k],gz=galaxy[k+2],ca=wc*seedCos[i]-ws*seedSin[i],sa=ws*seedCos[i]+wc*seedSin[i],spiralX=gx*ca-gz*sa,spiralZ=gx*sa+gz*ca;
 let tx=mix(mix(desiredX,spiralX,scatterFactor),morph[k],mf),ty=mix(mix(desiredY,galaxy[k+1]+(reduced?0:Math.sin(t*.6+seeds[i])*.1),scatterFactor),morph[k+1]+Math.sin(t*2+i%6)*.12,mf),tz=mix(mix(desiredZ,spiralZ,scatterFactor),morph[k+2],mf);pos[k]=mix(pos[k],tx,follow);pos[k+1]=mix(pos[k+1],ty,follow);pos[k+2]=mix(pos[k+2],tz,follow)}
@@ -601,7 +623,7 @@ if(!reduced){for(let i=0;i<snowNum;i++){sp[i*3+1]-=vel[i]*dt;sp[i*3]+=.012*Math.
 renderer.render(scene,camera);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 }
-function buildFallback(){let c=document.createElement('canvas'),ctx=c.getContext('2d');world.append(c);let w,h,d;function resize(){w=world.clientWidth;h=world.clientHeight;d=Math.min(devicePixelRatio,1.5);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}new ResizeObserver(resize).observe(world);resize();let start=performance.now(),lastTick=start,curScale=0;function tick(now){let dt=Math.min(3,Math.max(0,(now-lastTick)/16.67));lastTick=now;let t=(now-start)/1000,f=(now-stateStart)/1000,compact=w<760;ctx.clearRect(0,0,w,h);let g=state==='morph'?ease(f/(reduced?1.6:2.6)):state==='scatter'||state==='envelope'||state==='letter'?1:state==='final'?1-ease(f/(reduced?1.7:4.3)):0,form=state==='forming'?1-ease(f/4.1):state==='idle'?.17:0;let a=reduced?0:t*.19+rotation;rotation=mix(rotation,targetRotation,1-Math.exp(-.05*dt));const wanted=Math.min(w/(state==='final'?8:5.7),h/(state==='final'?14:8.1));curScale=curScale?mix(curScale,wanted,1-Math.exp(-.04*dt)):wanted;let scale=curScale,ox=w/2,oy=h/2+(compact?h*.045:0),ca=Math.cos(a),sa=Math.sin(a),mf=!reduced&&state==='morph'?ease((f-1.0)/2.0)*(1-ease((f-3.7)/1.5)):0;ctx.globalCompositeOperation='lighter';for(let i=0;i<tree.length/3;i+=2){let k=i*3,x=mix(mix(tree[k],cloud[k],form),galaxy[k],g),y=mix(mix(tree[k+1],cloud[k+1],form),galaxy[k+1],g),z=mix(mix(tree[k+2],cloud[k+2],form),galaxy[k+2],g),xx=mix(x,morph[k],mf)*ca-mix(z,morph[k+2],mf)*sa;y=mix(y,morph[k+1]+Math.sin(t*2+i%6)*.12,mf);ctx.fillStyle=colors[i];ctx.globalAlpha=state==='idle'?.46:state==='scatter'?.14:g>.8&&state!=='morph'?.22:.8;ctx.beginPath();ctx.arc(ox+xx*scale,oy-y*scale,Math.max(.55,sizes[i]*.38),0,6.283);ctx.fill()}ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.65;ctx.fillStyle='#f9ebd0';for(let j=0;j<75;j++){let x=(j*97.37+Math.sin((reduced?0:t)*.4+j)*22+w)%w,y=(j*71.53+(reduced?0:t)*(12+j%7))%h;ctx.beginPath();ctx.arc(x,y,.6+j%3*.45,0,6.28);ctx.fill()}ctx.globalAlpha=1;if(g<.15){ctx.fillStyle='#ffe3a1';ctx.font='33px Georgia';ctx.textAlign='center';ctx.fillText('✦',ox,oy-2.25*scale)}requestAnimationFrame(tick)}requestAnimationFrame(tick);let drag=false,x=0;c.addEventListener('pointerdown',e=>{drag=true;x=e.clientX});c.addEventListener('pointermove',e=>{if(drag){targetRotation+=(e.clientX-x)*.009;x=e.clientX}});c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false)}
+function buildFallback(){let c=document.createElement('canvas'),ctx=c.getContext('2d');world.append(c);let w,h,d;function resize(){w=world.clientWidth;h=world.clientHeight;d=Math.min(devicePixelRatio,1.5);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}new ResizeObserver(resize).observe(world);resize();let start=performance.now(),lastTick=start,curScale=0;function tick(now){let dt=Math.min(3,Math.max(0,(now-lastTick)/16.67));lastTick=now;let t=(now-start)/1000,f=(now-stateStart)/1000,compact=w<760;ctx.clearRect(0,0,w,h);let g=state==='morph'?ease(f/(reduced?1.6:2.6)):state==='scatter'||state==='envelope'||state==='letter'?1:state==='final'?1-ease(f/(reduced?1.7:4.3)):0,form=state==='forming'?1-ease(f/4.1):state==='idle'?.17:0;let a=reduced?0:t*.29+rotation;rotation=mix(rotation,targetRotation,1-Math.exp(-.05*dt));const wanted=Math.min(w/(state==='final'?8:5.7),h/(state==='final'?14:8.1));curScale=curScale?mix(curScale,wanted,1-Math.exp(-.04*dt)):wanted;let scale=curScale,ox=w/2,oy=h/2+(compact?h*.045:0),ca=Math.cos(a),sa=Math.sin(a),mf=!reduced&&state==='morph'?ease((f-1.0)/2.0)*(1-ease((f-3.7)/1.5)):0;ctx.globalCompositeOperation='lighter';for(let i=0;i<tree.length/3;i+=2){let k=i*3,x=mix(mix(tree[k],cloud[k],form),galaxy[k],g),y=mix(mix(tree[k+1],cloud[k+1],form),galaxy[k+1],g),z=mix(mix(tree[k+2],cloud[k+2],form),galaxy[k+2],g),xx=mix(x,morph[k],mf)*ca-mix(z,morph[k+2],mf)*sa;y=mix(y,morph[k+1]+Math.sin(t*2+i%6)*.12,mf);ctx.fillStyle=colors[i];ctx.globalAlpha=state==='idle'?.46:state==='scatter'?.14:g>.8&&state!=='morph'?.22:.8;ctx.beginPath();ctx.arc(ox+xx*scale,oy-y*scale,Math.max(.55,sizes[i]*.38),0,6.283);ctx.fill()}ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.65;ctx.fillStyle='#f9ebd0';for(let j=0;j<75;j++){let x=(j*97.37+Math.sin((reduced?0:t)*.4+j)*22+w)%w,y=(j*71.53+(reduced?0:t)*(12+j%7))%h;ctx.beginPath();ctx.arc(x,y,.6+j%3*.45,0,6.28);ctx.fill()}ctx.globalAlpha=1;if(g<.15){ctx.fillStyle='#ffe3a1';ctx.font='33px Georgia';ctx.textAlign='center';ctx.fillText('✦',ox,oy-2.25*scale)}requestAnimationFrame(tick)}requestAnimationFrame(tick);let drag=false,x=0;c.addEventListener('pointerdown',e=>{drag=true;x=e.clientX});c.addEventListener('pointermove',e=>{if(drag){targetRotation+=(e.clientX-x)*.009;x=e.clientX}});c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false)}
 try{buildThree()}catch(e){console.warn('WebGL unavailable; using Canvas fallback',e.message);world.querySelectorAll('canvas').forEach(c=>c.remove());buildFallback()}
 $('loading').hidden=true;
 
@@ -668,6 +690,70 @@ if(!edmPreview&&!silentPreview&&new URLSearchParams(location.search).get('music'
 $('startEnvelope').disabled=false;
 $('openingAction').disabled=false;
 $('openingAction').addEventListener('click',()=>{$('startEnvelope').click()});
+
+// Universal gesture routing: native buttons, photo selection, drag and scroll are preserved.
+const touchEffects=document.createElement('div');touchEffects.className='touch-effects';touchEffects.setAttribute('aria-hidden','true');stage.append(touchEffects);
+document.body.dataset.scene=state;
+if(!reduced)stage.classList.add('motion-full');
+let gesture=null,lastAdvance=-Infinity;
+const gestureLimit=12;
+const targetNode=e=>e.target instanceof Element?e.target:null;
+function feedback(x,y){
+ if(!Number.isFinite(x)||!Number.isFinite(y))return;
+ const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+ while(touchEffects.childElementCount>=5)touchEffects.firstElementChild.remove();
+ const burst=document.createElement('span');burst.className='touch-burst';
+ burst.style.left=clamp((x-r.left)*viewW/r.width,2,viewW-2)+'px';burst.style.top=clamp((y-r.top)*viewH/r.height,2,viewH-2)+'px';
+ const ring=document.createElement('i');ring.className='touch-ring';burst.append(ring);
+ if(!reduced){const count=mobile?9:14;for(let i=0;i<count;i++){const p=document.createElement('i'),a=i*6.283/count+Math.random()*.36,len=28+Math.random()*51;p.className='touch-spark';p.style.setProperty('--dx',Math.cos(a)*len+'px');p.style.setProperty('--dy',Math.sin(a)*len+'px');p.style.setProperty('--sz',(2+Math.random()*3)+'px');p.style.setProperty('--delay',(Math.random()*.09)+'s');burst.append(p)}}
+ touchEffects.append(burst);setTimeout(()=>burst.remove(),1150);
+}
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary){if(gesture)gesture.cancelled=true;return}
+ if(e.button!==0)return;
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),scene:state,cycle,moved:false,cancelled:false};
+},{capture:true,passive:true});
+document.addEventListener('pointermove',e=>{if(gesture&&e.pointerId===gesture.id&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>gestureLimit)gesture.moved=true},{capture:true,passive:true});
+document.addEventListener('pointercancel',e=>{if(gesture&&e.pointerId===gesture.id)gesture.cancelled=true},{capture:true,passive:true});
+document.addEventListener('pointerup',e=>{if(gesture&&e.pointerId===gesture.id){gesture.ended=performance.now();if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>gestureLimit)gesture.moved=true}},{capture:true,passive:true});
+function visibleReady(el){return !!el&&!el.disabled&&!el.hidden&&el.getClientRects().length>0}
+function advanceFromAnywhere(e,t){
+ const now=performance.now(),age=now-stateStart;
+ if(now-lastAdvance<650)return false;
+ let fn=null;
+ if(state==='idle'&&visibleReady($('startEnvelope')))fn=()=>{$('actions').hidden=false;begin()};
+ else if(state==='tree'&&visibleReady($('mainAction')))fn=scatter;
+ else if(state==='scatter'&&$('gallery').classList.contains('ready')&&age>=800&&visibleReady($('mainAction')))fn=showEnvelope;
+ else if(state==='envelope'&&visibleReady($('envelope'))&&!$('envLayer').hidden)fn=openLetter;
+ else if(state==='letter'&&age>=(reduced?3500:5800)&&visibleReady($('finish'))){
+  const c=t&&t.closest('.letter-content');
+  if(c&&c.scrollHeight>c.clientHeight+5&&c.scrollTop+c.clientHeight<c.scrollHeight-5)return false;
+  fn=finale;
+ }
+ else if(state==='final'&&visibleReady($('mainAction')))fn=reset;
+ if(!fn)return false;
+ lastAdvance=now;fn();return true;
+}
+document.addEventListener('click',e=>{
+ if(e.detail===0||e.button!==0)return; // keyboard activation still uses the existing real buttons
+ const t=targetNode(e),now=performance.now(),g=gesture;gesture=null;
+ if(g&&now-(g.ended??g.start)<1200&&(g.moved||g.cancelled||g.scene!==state||g.cycle!==cycle)){
+  e.preventDefault();e.stopPropagation();return;
+ }
+ if(t&&t.closest('a,#music,#reset,input,textarea,select,[contenteditable]'))return;
+ if(window.getSelection()?.toString())return;
+ feedback(e.clientX,e.clientY);
+ if(t&&t.closest('.photo-progress'))return;
+ const portrait=t&&t.closest('.portrait');
+ if(portrait&&!portrait.classList.contains('current'))return;
+ if(t&&t.closest('#startEnvelope,#openingAction,#mainAction,#envelope,#finish')){
+  // Real action buttons advance immediately, with original scene guards; never repeat.
+  if(now-lastAdvance<650){e.preventDefault();e.stopPropagation();return}
+  lastAdvance=now;return;
+ }
+ if(advanceFromAnywhere(e,t)){e.preventDefault();e.stopPropagation()}
+},{capture:true});
+
 })();
 </script>
 </body></html>
