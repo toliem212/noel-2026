@@ -521,6 +521,8 @@ function stopSynth(){musicOptOut=true;playing=false;clearInterval(timer);if(ac){
 
 // Optional licensed House soundtrack preview, followed by the existing fallback recordings.
 const edmPreview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('music')==='edm';
+const silentPreview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('music')==='off';
+if(silentPreview){musicOptOut=true;$('music').hidden=true;}
 const edmTrack={url:'https://assets.mixkit.co/music/875/875.mp3',title:"It's Christmas Day! · Michael Ramir C.",source:'https://mixkit.co/free-stock-music/house/?page=2',license:'https://mixkit.co/license/modal/musicFree/',label:'Mixkit Free License'};
 const carol=$('carol'),tracks=[
 ...(edmPreview?[edmTrack]:[]),
@@ -533,7 +535,7 @@ function musicMix(st){synthMix(st);if(!carolActive&&!carolPending)return;clearIn
 function playTrack(i,attempt){if(attempt!==musicAttempt||musicOptOut)return;if(i>=tracks.length||typeof carol.play!=='function'){carolPending=false;carolActive=false;$('musicCredit').hidden=true;startSynth(true);return}trackIndex=i;const t=tracks[i];carolPending=true;carolActive=false;if(carol.getAttribute('src')!==t.url)carol.setAttribute('src',t.url);carol.volume=.08;musicUI(true);let timeout=setTimeout(()=>fail(),8500),settled=false;
 function fail(){if(settled||attempt!==musicAttempt)return;settled=true;clearTimeout(timeout);carol.pause();playTrack(i+1,attempt)}
 try{Promise.resolve(carol.play()).then(()=>{if(settled||attempt!==musicAttempt)return;settled=true;clearTimeout(timeout);carolPending=false;carolActive=true;$('musicSource').textContent=t.title;$('musicSource').href=t.source;$('musicLicense').textContent=t.label;$('musicLicense').href=t.license;$('musicCredit').hidden=false;musicUI(true);musicMix(state)},fail)}catch(e){fail()}}
-function startMusic(force=false){if(playing||carolActive||carolPending||(!force&&musicOptOut))return;musicOptOut=false;playTrack(trackIndex,++musicAttempt)}
+function startMusic(force=false){if(silentPreview||playing||carolActive||carolPending||(!force&&musicOptOut))return;musicOptOut=false;playTrack(trackIndex,++musicAttempt)}
 function stopMusic(){++musicAttempt;musicOptOut=true;carolPending=false;carolActive=false;clearInterval(fadeTimer);if(typeof carol.pause==='function')carol.pause();if(playing)stopSynth();musicUI(false)}
 carol.addEventListener('error',()=>{if(carolActive&&!musicOptOut){carolActive=false;playTrack(trackIndex+1,++musicAttempt)}});
 $('music').addEventListener('click',()=>{if(playing||carolActive||carolPending)stopMusic();else{musicOptOut=false;startMusic(true)}});
