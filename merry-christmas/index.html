@@ -308,6 +308,25 @@ body{position:relative;background:radial-gradient(ellipse at center,#183128,#071
 #experience .photo-stage{touch-action:pan-y pinch-zoom}
 #experience.is-background .opening-atmosphere i,#experience.is-background .opening-atmosphere .ribbon,#experience.is-background .aurora,#experience.is-background .portrait,#experience.is-background .glass,#experience.is-background .envelope,#experience.is-background .cta,#experience.is-background .record-disc{animation-play-state:paused!important}
 
+
+/* Cinematic interaction: a quiet journey indicator and low-cost layered light. */
+#experience .journey-progress{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;pointer-events:none}
+#experience .journey-progress i{display:block;width:6px;height:6px;border-radius:50%;border:1px solid #d7ba8080;background:#1c392c;box-shadow:0 0 7px #b88e4825;transition:background .65s var(--silk),width .65s var(--silk),box-shadow .65s var(--silk)}
+#experience .journey-progress i.completed{background:#bba16d;border-color:#f3d698}
+#experience .journey-progress i.current{width:20px;background:linear-gradient(90deg,#cda463,#fff1c5);border-color:#f9e2aa;box-shadow:0 0 14px #f0cd80a0}
+#experience:not(.reduce-motion) .journey-progress i.current{animation:journeyPulse .95s var(--silk) both}
+@keyframes journeyPulse{0%{opacity:.62;scale:.86}65%{opacity:1;scale:1.12}100%{scale:1}}
+#experience.layout-mobile .journey-progress,#experience.layout-short .journey-progress{gap:5px}
+#experience.layout-mobile .journey-progress i,#experience.layout-short .journey-progress i{width:5px;height:5px}
+#experience.layout-mobile .journey-progress i.current,#experience.layout-short .journey-progress i.current{width:15px}
+#experience .scene-aura{position:absolute;inset:-6%;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 20% 25%,#d9a35c16 0%,transparent 40%),radial-gradient(ellipse at 80% 65%,#a3d5b41d 0%,transparent 45%);transform:translate3d(var(--aura-x,0px),var(--aura-y,0px),0);transition:opacity 1.25s var(--silk),transform .35s ease-out}
+body[data-scene=tree] #experience .scene-aura,body[data-scene=scatter] #experience .scene-aura,body[data-scene=final] #experience .scene-aura{opacity:.8}
+body[data-scene=letter] #experience .scene-aura{opacity:.23}
+#experience .touch-burst .touch-spark:nth-child(4n){clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+#experience .iconButton:active,#experience .cta:active{filter:brightness(1.08)}
+#experience.reduce-motion .scene-aura{transform:none;transition:opacity .85s ease}
+#experience.is-background .journey-progress i{animation-play-state:paused!important}
+
 </style><!-- Font licenses:
 Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
 
@@ -502,8 +521,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <main id="experience" aria-label="Thiệp Giáng sinh 2026">
 <audio id="carol" preload="none" loop hidden></audio><audio id="introTrack" preload="none" loop hidden></audio><div id="musicCredit" class="music-credit" hidden><a id="musicSource" href="https://www.silvermansound.com/free-music/merry-christmas" target="_blank" rel="noopener noreferrer">Merry Christmas · Shane Ivers</a> · <a id="musicLicense" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
-<div id="world" aria-label="Không gian Giáng sinh 3D tương tác"><div class="ambient-wash gallery-wash"></div><div class="ambient-wash letter-wash"></div><div class="aurora"></div><div class="mountains"></div><div class="land"></div></div><div id="globe" hidden aria-hidden="true"><div class="glass"></div><div class="pedestal"><span>✧</span></div></div><div class="frame"></div>
-<header class="top"><div class="brand">NOËL <small>24 · 12 · 2026</small></div><div class="top-controls"><button class="iconButton" id="music" aria-label="Bật nhạc nền" title="Bật nhạc nền" aria-pressed="false"><span class="record-disc" aria-hidden="true"><span class="record-label">♪</span></span></button><button id="reset" class="iconButton" aria-label="Xem lại từ đầu" title="Xem lại từ đầu" hidden>↻</button></div></header>
+<div id="world" aria-label="Không gian Giáng sinh 3D tương tác"><div class="ambient-wash gallery-wash"></div><div class="ambient-wash letter-wash"></div><div class="aurora"></div><div class="mountains"></div><div class="land"></div></div><div class="scene-aura" aria-hidden="true"></div><div id="globe" hidden aria-hidden="true"><div class="glass"></div><div class="pedestal"><span>✧</span></div></div><div class="frame"></div>
+<header class="top"><div class="brand">NOËL <small>24 · 12 · 2026</small></div><div id="journeyProgress" class="journey-progress" role="progressbar" aria-label="Tiến trình trải nghiệm thiệp" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Mở đầu"><i class="current"></i><i></i><i></i><i></i><i></i></div><div class="top-controls"><button class="iconButton" id="music" aria-label="Bật nhạc nền" title="Bật nhạc nền" aria-pressed="false"><span class="record-disc" aria-hidden="true"><span class="record-label">♪</span></span></button><button id="reset" class="iconButton" aria-label="Xem lại từ đầu" title="Xem lại từ đầu" hidden>↻</button></div></header>
 <div class="scene-text" id="intro" hidden><div class="pre">Một lời chúc Giáng sinh</div><h1>Merry <em>Christmas.</em></h1><p>Gửi những điều tốt đẹp nhất mùa lễ hội.</p></div>
 <div class="scene-heading" id="heading"><div class="pre" id="kicker"></div><h2 id="headingTitle"></h2><p id="headingSub"></p></div>
 <div class="scene-heading final-text" id="final" hidden><h1>Merry Christmas!</h1><p>Và một năm mới thật nhiều niềm vui.</p></div>
@@ -567,7 +586,8 @@ const rnd=(a,b)=>a+(b-a)*Math.random(), clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let state='idle',stateStart=performance.now(),stageUpdate=()=>{},renderMode='canvas',rotation=0,targetRotation=0,cycle=0,letterTimer=0;
 
 let photoIndex=0,photoTimer=0,photoAuto=true,photoNodes=[],dotNodes=[];
-function setState(s){state=s;stateStart=performance.now();document.body.dataset.scene=s;$('live').textContent=({idle:'Mở đầu',forming:'Đang tạo cây thông',tree:'Cây thông đã sáng',morph:'Ánh sáng biến hình',scatter:'Bốn lời chúc',envelope:'Mở phong thư',letter:'Lời chúc',final:'Giáng sinh vui vẻ'})[s]||'';stageUpdate(s);if(typeof musicMix==='function')musicMix(s)}
+function updateJourney(s){const p=$('journeyProgress'),n=({idle:1,forming:2,tree:2,morph:3,scatter:3,envelope:4,letter:4,final:5})[s]||1;if(p.getAttribute('aria-valuenow')===String(n))return;p.setAttribute('aria-valuenow',String(n));p.setAttribute('aria-valuetext',['Mở đầu','Cây thông','Khám phá','Lời chúc','Giáng sinh vui vẻ'][n-1]);[...p.children].forEach((dot,i)=>{dot.classList.toggle('completed',i<n-1);dot.classList.toggle('current',i===n-1)})}
+function setState(s){state=s;stateStart=performance.now();document.body.dataset.scene=s;updateJourney(s);$('live').textContent=({idle:'Mở đầu',forming:'Đang tạo cây thông',tree:'Cây thông đã sáng',morph:'Ánh sáng biến hình',scatter:'Bốn lời chúc',envelope:'Mở phong thư',letter:'Lời chúc',final:'Giáng sinh vui vẻ'})[s]||'';stageUpdate(s);if(typeof musicMix==='function')musicMix(s)}
 function action(label,visible=true){$('actionLabel').textContent=label;$('mainAction').hidden=!visible;$('mainAction').disabled=false}
 function title(k,t,sub=''){let e=$('heading');$('kicker').textContent=k;$('headingTitle').textContent=t;$('headingSub').textContent=sub;e.classList.add('visible')}
 function hideTitle(){$('heading').classList.remove('visible')}
@@ -699,16 +719,27 @@ let resetSound;
 if(!silentPreview){
  const sources=[{url:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jingle%20Bells%203.mp3',title:'Jingle Bells · Kevin MacLeod',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100187'},{url:'https://www.silvermansound.com/wp-content/uploads/merry-christmas.mp3',title:'Merry Christmas · Shane Ivers',source:'https://www.silvermansound.com/free-music/merry-christmas'}];
  let selected=0,optedOut=false,pending=false,attempt=0,needsGesture=false;
- function syncRecord(){musicUI(playing||(!carol.paused&&!carol.ended&&!carol.muted))}
+ function syncRecord(){musicUI(playing||(!carol.paused&&!carol.ended&&!carol.muted&&carol.readyState>=2))}
  function setTrack(){const t=sources[selected];carol.src=t.url;carol.preload='auto';$('musicSource').textContent=t.title;$('musicSource').href=t.source;$('musicLicense').textContent='CC BY 4.0';$('musicLicense').href='https://creativecommons.org/licenses/by/4.0/';$('musicCredit').hidden=false}
  function fallback(){ $('musicCredit').hidden=true;carolActive=false;pending=false;musicOptOut=false;startSynth(true) }
- function playFestive(gesture=false){if(optedOut||pending||playing||!carol.paused)return; if(selected>=sources.length){if(gesture)fallback();return}const id=++attempt;pending=true;needsGesture=false;carol.volume=state==='letter'?.24:.58;Promise.resolve(carol.play()).then(()=>{if(id!==attempt)return;pending=false;carolActive=true;syncRecord();musicMix(state)}).catch(e=>{if(id!==attempt)return;pending=false;carolActive=false;syncRecord();if(e.name==='NotAllowedError'){needsGesture=true;return}if(++selected<sources.length){setTrack();playFestive(gesture)}else if(gesture)fallback()})}
- ['playing','pause','ended','volumechange'].forEach(e=>carol.addEventListener(e,syncRecord));
- startMusic=function(){playFestive(true)};
- finalMusicToggle=function(){if(playing||pending||!carol.paused){optedOut=true;++attempt;pending=false;carolActive=false;clearInterval(fadeTimer);carol.pause();if(playing)stopSynth();syncRecord()}else{optedOut=false;musicOptOut=false;playFestive(true)}};
- document.addEventListener('pointerdown',e=>{if(needsGesture&&!optedOut&&!(e.target instanceof Element&&e.target.closest('#music,#reset')))playFestive(true)},{passive:true});
+ function playFestive(gesture=false){if(optedOut||playing||(!carol.paused&&!carol.ended&&!pending)||pending&&!gesture)return; if(selected>=sources.length){if(gesture)fallback();return}const id=++attempt;pending=true;needsGesture=false;carol.volume=state==='letter'?.24:.58;Promise.resolve(carol.play()).then(()=>{if(id!==attempt)return;pending=false;carolActive=true;syncRecord();musicMix(state)}).catch(e=>{if(id!==attempt)return;pending=false;carolActive=false;syncRecord();if(e.name==='NotAllowedError'){needsGesture=true;return}if(++selected<sources.length){setTrack();playFestive(gesture)}else if(gesture)fallback()})}
+ ['playing','pause','ended','volumechange','canplay','waiting','error'].forEach(e=>carol.addEventListener(e,syncRecord));
+ startMusic=function(gesture=false){playFestive(gesture)};
+ finalMusicToggle=function(){if(playing||!carol.paused){optedOut=true;carol.autoplay=false;++attempt;pending=false;carolActive=false;clearInterval(fadeTimer);carol.pause();if(playing)stopSynth();syncRecord()}else{optedOut=false;musicOptOut=false;playFestive(true)}};
+
+// Audio unlock runs synchronously in trusted browser input, independently of scene delays.
+function unlockMusicOnInput(e){
+ if(!e.isTrusted||silentPreview)return;
+ const target=e.target;
+ if(target instanceof Element&&target.closest('#music,#reset,a,input,textarea,select,[contenteditable]'))return;
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+ if(e.type==='keydown'&&(!['Enter',' ','Spacebar'].includes(e.key)||e.repeat))return;
+ startMusic(true);
+}
+for(const ev of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(ev,unlockMusicOnInput,{capture:true,passive:true});
+
  document.addEventListener('keydown',e=>{if(!e.repeat&&e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)finalMusicToggle()});
- setTrack();playFestive(false);
+ carol.autoplay=true;setTrack();playFestive(false);
 }
 
 $('startEnvelope').disabled=false;
@@ -716,6 +747,8 @@ $('openingAction').disabled=false;
 $('openingAction').addEventListener('click',()=>{$('startEnvelope').click()});
 
 // Universal gesture routing: native buttons, photo selection, drag and scroll are preserved.
+let auraFrame=0,ax=0,ay=0;
+if(!reduced&&pointerIsFine){stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=stage.getBoundingClientRect();ax=(e.clientX-r.left-r.width/2)/Math.max(1,r.width)*24;ay=(e.clientY-r.top-r.height/2)/Math.max(1,r.height)*16;if(!auraFrame)auraFrame=requestAnimationFrame(()=>{auraFrame=0;stage.style.setProperty('--aura-x',ax+'px');stage.style.setProperty('--aura-y',ay+'px')})},{passive:true});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--aura-x','0px');stage.style.setProperty('--aura-y','0px')},{passive:true})}
 const touchEffects=document.createElement('div');touchEffects.className='touch-effects';touchEffects.setAttribute('aria-hidden','true');stage.append(touchEffects);
 document.body.dataset.scene=state;
 if(!reduced)stage.classList.add('motion-full');
